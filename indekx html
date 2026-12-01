@@ -1,0 +1,3177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jurnal Harian Mengajar Guru - KHAERIL, S.Pd | SMA Negeri 10 Makassar</title>
+  <style>
+    /* ==========================================================================
+       VARIABEL WARNA & RESET DASAR (100% OFFLINE TANPA DEPENDENSI EKSTERNAL)
+       ========================================================================== */
+    :root {
+      --primary: #1e3a8a;       /* Biru Indigo Pendidikan */
+      --primary-light: #3b82f6;
+      --primary-soft: #eff6ff;
+      --secondary: #059669;     /* Hijau Emerald Sains/Kimia */
+      --secondary-soft: #ecfdf5;
+      --accent: #d97706;        /* Kuning Amber */
+      --accent-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --sidebar-width: 270px;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       LAYOUT UTAMA & SIDEBAR NAVIGASI RESPONSIF
+       ========================================================================== */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .sidebar-header {
+      padding: 1.5rem 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .school-badge {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+    }
+
+    .sidebar-title h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+    }
+
+    .sidebar-title p {
+      font-size: 0.72rem;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      padding: 1rem 0.75rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .nav-item {
+      margin-bottom: 0.35rem;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .sidebar-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.4);
+    }
+
+    .offline-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #34d399;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Konten Utama */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Topbar Mobile & Desktop */
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .page-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .clock-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .content-area {
+      padding: 1.5rem;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       KOMPONEN UI: BANNER, KARTU, BADGE, TOMBOL
+       ========================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #059669 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero-info h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #a7f3d0;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-info h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .hero-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      z-index: 1;
+    }
+
+    /* Grid Statistik */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue { background: #dbeafe; color: #1d4ed8; }
+    .stat-icon.green { background: #d1fae5; color: #047857; }
+    .stat-icon.amber { background: #fef3c7; color: #b45309; }
+    .stat-icon.purple { background: #ede9fe; color: #6d28d9; }
+
+    .stat-details p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stat-details h4 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .stat-details span {
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Card Kontainer Umum */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-secondary:hover { background: #047857; }
+    .btn-amber { background: var(--accent); color: #fff; }
+    .btn-amber:hover { background: #b45309; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-white { background: #ffffff; color: var(--primary); font-weight: 700; }
+    .btn-white:hover { background: #eff6ff; }
+    .btn-sm { padding: 0.4rem 0.72rem; font-size: 0.8rem; border-radius: 6px; }
+
+    /* ==========================================================================
+       FORMULIR JURNAL HARIAN & PEMBELAJARAN MENDALAM
+       ========================================================================== */
+    .form-section-title {
+      background: linear-gradient(90deg, #eff6ff, #f8fafc);
+      border-left: 4px solid var(--primary);
+      padding: 0.65rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 1.5rem 0 1rem 0;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .form-section-title:first-of-type { margin-top: 0; }
+
+    .form-section-title.deep-learning {
+      background: linear-gradient(90deg, #ecfdf5, #f8fafc);
+      border-left-color: var(--secondary);
+      color: #065f46;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .required { color: var(--danger); }
+
+    .form-control {
+      width: 100%;
+      padding: 0.62rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Kartu Pembelajaran Mendalam (Deep Learning) */
+    .dl-container {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .dl-subtitle {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #047857;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .dl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .dl-item-card {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 0.9rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .dl-checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #065f46;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+    }
+
+    .dl-checkbox-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .dl-item-card textarea {
+      min-height: 64px;
+      font-size: 0.83rem;
+    }
+
+    /* ==========================================================================
+       TABEL & FILTER DAFTAR JURNAL
+       ========================================================================== */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      background: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      text-align: left;
+      padding: 0.85rem 0.9rem;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-slate { background: #e2e8f0; color: #334155; }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    /* Grafik Batang CSS Murni untuk Rekap Bulanan */
+    .bar-chart-container {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0.5rem;
+      align-items: flex-end;
+      height: 190px;
+      padding: 1.5rem 0.75rem 0.5rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 34px;
+      background: linear-gradient(180deg, #2563eb, #10b981);
+      border-radius: 6px 6px 0 0;
+      min-height: 4px;
+      transition: height 0.4s ease;
+      position: relative;
+    }
+
+    .bar-val {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .bar-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODAL DIALOG & NOTIFIKASI TOAST (PENGGANTI ALERT/CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-box.modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 1.15rem 1.5rem;
+      background: var(--primary);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1rem;
+    }
+
+    .detail-table th, .detail-table td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .detail-table th {
+      width: 30%;
+      background: #f1f5f9;
+      color: #1e293b;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-left: 4px solid #10b981;
+      animation: slideIn 0.25s ease;
+    }
+
+    .toast.error { border-left-color: #ef4444; }
+    .toast.warning { border-left-color: #f59e0b; }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 999;
+    }
+
+    /* ==========================================================================
+       AREA CETAK A4 FORMAL HITAM PUTIH HEMAT TINTA (@media print)
+       ========================================================================== */
+    #print-area {
+      display: none;
+    }
+
+    .print-preview-wrapper {
+      background: #ffffff;
+      color: #000000;
+      padding: 1.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE & TABLET
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+      .bar-chart-container {
+        overflow-x: auto;
+        min-width: 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .content-area { padding: 1rem; }
+      .hero-banner { padding: 1.25rem; }
+      .hero-info h1 { font-size: 1.3rem; }
+      .clock-box span.date-part { display: none; }
+    }
+
+    /* ==========================================================================
+       ATURAN KHUSUS PRINT A4 HITAM PUTIH HEMAT TINTA
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 1.4cm 1.5cm 1.5cm 1.5cm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 11pt !important;
+        line-height: 1.35 !important;
+      }
+
+      .app-container,
+      .modal-backdrop,
+      .toast-container,
+      .sidebar-overlay {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      /* Kop Surat Resmi */
+      .kop-surat {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 3px double #000000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+
+      .kop-logo {
+        width: 68px;
+        height: 68px;
+        flex-shrink: 0;
+      }
+
+      .kop-text {
+        flex: 1;
+        padding: 0 10px;
+      }
+
+      .kop-text h4 {
+        font-size: 12pt;
+        font-weight: normal;
+        letter-spacing: 0.5px;
+        margin: 0;
+      }
+
+      .kop-text h3 {
+        font-size: 13pt;
+        font-weight: bold;
+        margin: 1px 0;
+      }
+
+      .kop-text h2 {
+        font-size: 15pt;
+        font-weight: bold;
+        margin: 2px 0;
+        letter-spacing: 0.8px;
+      }
+
+      .kop-text p {
+        font-size: 9.5pt;
+        margin: 1px 0;
+      }
+
+      .doc-title {
+        text-align: center;
+        margin: 12px 0 14px 0;
+      }
+
+      .doc-title h2 {
+        font-size: 13pt;
+        font-weight: bold;
+        text-decoration: underline;
+        margin-bottom: 3px;
+      }
+
+      .doc-title p {
+        font-size: 10.5pt;
+      }
+
+      .print-meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 10.5pt;
+      }
+
+      .print-meta-table td {
+        padding: 2px 4px;
+        border: none !important;
+        background: transparent !important;
+        vertical-align: top;
+      }
+
+      .print-data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 16px;
+        font-size: 10pt;
+      }
+
+      .print-data-table th,
+      .print-data-table td {
+        border: 1px solid #000000 !important;
+        padding: 5px 7px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        vertical-align: top;
+      }
+
+      .print-data-table th {
+        font-weight: bold;
+        text-align: center;
+        background-color: #f2f2f2 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .ttd-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 24px;
+        page-break-inside: avoid;
+        font-size: 10.5pt;
+      }
+
+      .ttd-box {
+        width: 44%;
+        text-align: left;
+      }
+
+      .ttd-space {
+        height: 62px;
+      }
+
+      .ttd-name {
+        font-weight: bold;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY MOBILE SIDEBAR -->
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
+  <div class="app-container">
+    <!-- ======================================================================
+         SIDEBAR NAVIGASI UTAMA
+         ====================================================================== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="school-badge" aria-hidden="true">
+          <!-- Ikon Tabung Reaksi / Kimia SVG Inline -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6"></path>
+            <path d="M10 9h4"></path>
+            <path d="M10 3v6l-4.5 7.5A3 3 0 0 0 8.1 21h7.8a3 3 0 0 0 2.6-4.5L14 9V3"></path>
+          </svg>
+        </div>
+        <div class="sidebar-title">
+          <h2>SMAN 10 MAKASSAR</h2>
+          <p>Jurnal Kimia • Fase E (X)</p>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li class="nav-item">
+          <button class="nav-btn active" data-target="view-dashboard" onclick="switchView('view-dashboard')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            Dashboard Utama
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-form" onclick="openNewJournalForm()">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+            Isi Jurnal Harian
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-list" onclick="switchView('view-list')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Daftar & Kelola Jurnal
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-recap" onclick="switchView('view-recap')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Rekapitulasi Jurnal
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-print" onclick="switchView('view-print')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Cetak Laporan & PDF
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-btn" data-target="view-backup" onclick="switchView('view-backup')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+            Backup & Pengaturan
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="offline-indicator">
+          <span class="dot-pulse"></span> Mode Offline Aktif
+        </div>
+        <div>Penyimpanan Lokal Otomatis</div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         AREA KONTEN KANAN
+         ====================================================================== -->
+    <div class="main-wrapper">
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="Buka Menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <h2 id="topbarTitle" class="page-heading">Dashboard Utama</h2>
+        </div>
+
+        <div class="clock-box" title="Waktu Indonesia Tengah (Makassar)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span id="liveDate" class="date-part">Rabu, 2 Desember 2026</span>
+          <span>•</span>
+          <span id="liveTime">06:17:00 WITA</span>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================================================================
+             1. HALAMAN UTAMA (DASHBOARD)
+             ================================================================== -->
+        <section id="view-dashboard" class="section-view active">
+          <div class="hero-banner">
+            <div class="hero-info">
+              <h3>SMA NEGERI 10 MAKASSAR</h3>
+              <h1>JURNAL HARIAN MENGAJAR GURU</h1>
+              <div class="hero-meta-grid">
+                <div class="meta-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                  Guru: <strong id="dashTeacherName">KHAERIL, S.Pd</strong>
+                </div>
+                <div class="meta-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"></path><path d="M10 3v6l-4.5 7.5A3 3 0 0 0 8.1 21h7.8a3 3 0 0 0 2.6-4.5L14 9V3"></path></svg>
+                  Mapel: <strong>Kimia</strong>
+                </div>
+                <div class="meta-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                  Kelas: <strong>X (Fase E)</strong>
+                </div>
+                <div class="meta-pill">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                  Tahun Pelajaran: <strong id="dashAcademicYear">2026/2027</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-white" onclick="openNewJournalForm()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                Tulis Jurnal Baru
+              </button>
+              <button class="btn btn-secondary" onclick="switchView('view-print')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Cetak Laporan A4
+              </button>
+            </div>
+          </div>
+
+          <!-- KARTU STATISTIK -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+              <div class="stat-details">
+                <p>Total Jurnal Dibuat</p>
+                <h4 id="statTotalJournals">0</h4>
+                <span>Tersimpan di perangkat</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+              <div class="stat-details">
+                <p>Pertemuan Bulan Ini</p>
+                <h4 id="statMonthJournals">0</h4>
+                <span id="statCurrentMonthLabel">Bulan Berjalan</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon amber">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div class="stat-details">
+                <p>Rata-rata Kehadiran</p>
+                <h4 id="statAttendanceRate">0%</h4>
+                <span>Partisipasi kelas X Kimia</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              </div>
+              <div class="stat-details">
+                <p>Distribusi Semester</p>
+                <h4 id="statSemesterSplit">0 / 0</h4>
+                <span>Ganjil / Genap</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RINGKASAN KEGIATAN PEMBELAJARAN TERBARU -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                Ringkasan Kegiatan Pembelajaran Terbaru
+              </h3>
+              <button class="btn btn-outline btn-sm" onclick="switchView('view-list')">Lihat Semua Jurnal →</button>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Hari & Tanggal</th>
+                    <th>Kelas & JP</th>
+                    <th>Materi / Pokok Bahasan</th>
+                    <th>Pendekatan Mendalam</th>
+                    <th>Kehadiran</th>
+                    <th>Aksi Cepat</th>
+                  </tr>
+                </thead>
+                <tbody id="recentJournalsBody">
+                  <!-- Diisi otomatis via JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             2. FORMULIR PENGISIAN JURNAL HARIAN (+ PEMBELAJARAN MENDALAM)
+             ================================================================== -->
+        <section id="view-form" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" id="formHeaderTitle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Formulir Pengisian Jurnal Harian Mengajar
+              </h3>
+              <button type="button" class="btn btn-outline btn-sm" onclick="resetJournalForm()">Reset Formulir</button>
+            </div>
+
+            <form id="journalForm" onsubmit="saveJournal(event)">
+              <input type="hidden" id="editJournalId" value="" />
+
+              <!-- BAGIAN A: IDENTITAS & WAKTU PELAKSANAAN -->
+              <div class="form-section-title">
+                <span>A. Identitas & Waktu Pelaksanaan Pembelajaran</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fTanggal">Tanggal Mengajar <span class="required">*</span></label>
+                  <input type="date" id="fTanggal" class="form-control" required onchange="updateDayNameFromDate()" />
+                </div>
+
+                <div class="form-group">
+                  <label for="fHari">Hari (Otomatis / Dapat Diedit) <span class="required">*</span></label>
+                  <input type="text" id="fHari" class="form-control" placeholder="Contoh: Rabu" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="fGuru">Nama Guru <span class="required">*</span></label>
+                  <input type="text" id="fGuru" class="form-control" value="KHAERIL, S.Pd" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="fMapel">Mata Pelajaran <span class="required">*</span></label>
+                  <input type="text" id="fMapel" class="form-control" value="Kimia" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="fKelas">Kelas (Fase E) <span class="required">*</span></label>
+                  <input type="text" id="fKelas" class="form-control" list="kelasOptions" value="X.1 (Fase E)" required />
+                  <datalist id="kelasOptions">
+                    <option value="X (Fase E)"></option>
+                    <option value="X.1 (Fase E)"></option>
+                    <option value="X.2 (Fase E)"></option>
+                    <option value="X.3 (Fase E)"></option>
+                    <option value="X.4 (Fase E)"></option>
+                    <option value="X.5 (Fase E)"></option>
+                    <option value="X.6 (Fase E)"></option>
+                    <option value="X.7 (Fase E)"></option>
+                    <option value="X.8 (Fase E)"></option>
+                    <option value="X.9 (Fase E)"></option>
+                    <option value="X.10 (Fase E)"></option>
+                  </datalist>
+                </div>
+
+                <div class="form-group">
+                  <label for="fSemester">Semester <span class="required">*</span></label>
+                  <select id="fSemester" class="form-control" required>
+                    <option value="Ganjil">Ganjil</option>
+                    <option value="Genap">Genap</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="fJam">Jam Pelajaran (JP) <span class="required">*</span></label>
+                  <input type="text" id="fJam" class="form-control" placeholder="Contoh: Jam ke 1 - 3 (07.30 - 09.45)" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="fAlokasi">Alokasi Waktu <span class="required">*</span></label>
+                  <input type="text" id="fAlokasi" class="form-control" value="3 x 45 Menit (135 Menit)" required />
+                </div>
+              </div>
+
+              <!-- BAGIAN B: MATERI, CP, TP & MODEL PEMBELAJARAN -->
+              <div class="form-section-title">
+                <span>B. Perangkat Kurikulum & Materi Kimia Fase E</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="fillTemplateCP()">+ Isi Template CP Kimia Fase E</button>
+              </div>
+
+              <div class="form-group">
+                <label for="fMateri">Materi atau Pokok Bahasan <span class="required">*</span></label>
+                <input type="text" id="fMateri" class="form-control" placeholder="Contoh: Hakikat Ilmu Kimia, Peran Kimia dalam Kehidupan, dan Keselamatan Kerja di Laboratorium" required />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fCP">Capaian Pembelajaran (CP) <span class="required">*</span></label>
+                  <textarea id="fCP" class="form-control" placeholder="Tuliskan Capaian Pembelajaran Kimia Fase E..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="fTP">Tujuan Pembelajaran (TP) <span class="required">*</span></label>
+                  <textarea id="fTP" class="form-control" placeholder="Tuliskan Tujuan Pembelajaran spesifik pertemuan ini..." required></textarea>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fModel">Model atau Metode Pembelajaran <span class="required">*</span></label>
+                  <input type="text" id="fModel" class="form-control" list="modelOptions" placeholder="Contoh: Discovery Learning / Praktikum Laboratorium" required />
+                  <datalist id="modelOptions">
+                    <option value="Discovery Learning (Penyingkapan)"></option>
+                    <option value="Problem Based Learning (PBL)"></option>
+                    <option value="Project Based Learning (PjBL)"></option>
+                    <option value="Inquiry Learning & Eksperimen Laboratorium"></option>
+                    <option value="Cooperative Learning (Tipe STAD / Jigsaw)"></option>
+                  </datalist>
+                </div>
+
+                <div class="form-group">
+                  <label for="fPendekatanUmum">Ringkasan Pendekatan Pembelajaran Mendalam</label>
+                  <input type="text" id="fPendekatanUmum" class="form-control" placeholder="Contoh: Deep Learning (Berkesadaran, Bermakna, Menggembirakan)" value="Pembelajaran Mendalam (Deep Learning) Berbasis Kontekstual" />
+                </div>
+              </div>
+
+              <!-- BAGIAN C: FITUR PEMBELAJARAN MENDALAM (DEEP LEARNING) -->
+              <div class="form-section-title deep-learning">
+                <span>C. Integrasi Pembelajaran Mendalam (Deep Learning)</span>
+              </div>
+
+              <div class="dl-container">
+                <div class="dl-subtitle">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 12 2.1 9.1"></path><path d="m12 12 3.9 7.8"></path></svg>
+                  1. Prinsip Pembelajaran Mendalam (Centang & Isi Catatan Penerapan)
+                </div>
+
+                <div class="dl-cards-grid">
+                  <!-- Berkesadaran -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkMindful" checked />
+                      Berkesadaran (Mindful Learning)
+                    </label>
+                    <textarea id="txtMindful" class="form-control" placeholder="Catatan bagaimana siswa diajak fokus, sadar akan tujuan belajar & keselamatan/etika ilmiah..."></textarea>
+                  </div>
+
+                  <!-- Bermakna -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkMeaningful" checked />
+                      Bermakna (Meaningful Learning)
+                    </label>
+                    <textarea id="txtMeaningful" class="form-control" placeholder="Catatan keterkaitan konsep kimia dengan fenomena kehidupan sehari-hari siswa..."></textarea>
+                  </div>
+
+                  <!-- Menggembirakan -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkJoyful" checked />
+                      Menggembirakan (Joyful Learning)
+                    </label>
+                    <textarea id="txtJoyful" class="form-control" placeholder="Catatan aktivitas interaktif, kuis, demonstrasi menarik, atau kerja kelompok yang menyenangkan..."></textarea>
+                  </div>
+                </div>
+
+                <div class="dl-subtitle">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                  2. Pengalaman Belajar Pembelajaran Mendalam
+                </div>
+
+                <div class="dl-cards-grid" style="margin-bottom: 0;">
+                  <!-- Memahami -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkMemahami" checked />
+                      Memahami (Understanding)
+                    </label>
+                    <textarea id="txtMemahami" class="form-control" placeholder="Aktivitas siswa membangun pemahaman konsep esensial kimia secara mendalam..."></textarea>
+                  </div>
+
+                  <!-- Mengaplikasikan -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkMengaplikasikan" checked />
+                      Mengaplikasikan (Applying)
+                    </label>
+                    <textarea id="txtMengaplikasikan" class="form-control" placeholder="Aktivitas siswa menerapkan konsep melalui praktikum, pemecahan masalah, atau proyek..."></textarea>
+                  </div>
+
+                  <!-- Merefleksikan -->
+                  <div class="dl-item-card">
+                    <label class="dl-checkbox-label">
+                      <input type="checkbox" id="chkMerefleksikan" checked />
+                      Merefleksikan (Reflecting)
+                    </label>
+                    <textarea id="txtMerefleksikan" class="form-control" placeholder="Aktivitas siswa mengevaluasi proses belajar, menarik kesimpulan & makna bagi diri..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BAGIAN D: SKENARIO KEGIATAN & ASESMEN -->
+              <div class="form-section-title">
+                <span>D. Skenario Kegiatan Pembelajaran & Asesmen</span>
+              </div>
+
+              <div class="form-group">
+                <label for="fPendahuluan">Kegiatan Pendahuluan <span class="required">*</span></label>
+                <textarea id="fPendahuluan" class="form-control" placeholder="Salam, doa, presensi, apersepsi fenomena kimia, motivasi, dan penyampaian tujuan pembelajaran..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="fInti">Kegiatan Inti <span class="required">*</span></label>
+                <textarea id="fInti" class="form-control" style="min-height: 105px;" placeholder="Langkah-langkah inti pembelajaran sesuai sintaks model dan pengalaman belajar mendalam..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="fPenutup">Kegiatan Penutup <span class="required">*</span></label>
+                <textarea id="fPenutup" class="form-control" placeholder="Kesimpulan bersama, refleksi pembelajaran, umpan balik, informasi materi berikutnya, dan doa penutup..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="fAsesmen">Asesmen Pembelajaran <span class="required">*</span></label>
+                <input type="text" id="fAsesmen" class="form-control" placeholder="Contoh: Asesmen Diagnostik Awal, Observasi Sikap & Kinerja Praktikum, LKPD, Kuis Formatif" required />
+              </div>
+
+              <!-- BAGIAN E: KEHADIRAN SISWA & REFLEKSI GURU -->
+              <div class="form-section-title">
+                <span>E. Kehadiran Siswa, Kendala & Refleksi Guru</span>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="fTotalSiswa">Jumlah Total Siswa Kelas <span class="required">*</span></label>
+                  <input type="number" id="fTotalSiswa" class="form-control" min="1" max="60" value="36" required oninput="syncAttendance('total')" />
+                </div>
+
+                <div class="form-group">
+                  <label for="fHadir">Jumlah Siswa Hadir <span class="required">*</span></label>
+                  <input type="number" id="fHadir" class="form-control" min="0" max="60" value="35" required oninput="syncAttendance('hadir')" />
+                </div>
+
+                <div class="form-group">
+                  <label for="fTidakHadir">Jumlah Siswa Tidak Hadir <span class="required">*</span></label>
+                  <input type="number" id="fTidakHadir" class="form-control" min="0" max="60" value="1" required oninput="syncAttendance('absen')" />
+                </div>
+
+                <div class="form-group">
+                  <label for="fKetKehadiran">Keterangan Kehadiran (Sakit / Izin / Alpa)</label>
+                  <input type="text" id="fKetKehadiran" class="form-control" placeholder="Contoh: 1 Sakit (Andi), 0 Izin, 0 Alpa" />
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fKendala">Kendala atau Catatan Pembelajaran</label>
+                  <textarea id="fKendala" class="form-control" placeholder="Catat kendala teknis, alat laboratorium, atau dinamika kelas selama pembelajaran..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="fRefleksi">Tindak Lanjut atau Refleksi Guru <span class="required">*</span></label>
+                  <textarea id="fRefleksi" class="form-control" placeholder="Rencana tindak lanjut perbaikan pembelajaran atau pengayaan/remedial pertemuan berikutnya..." required></textarea>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" onclick="switchView('view-list')">Batal</button>
+                <button type="submit" class="btn btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                  Simpan Jurnal Harian
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             3. DAFTAR & KELOLA JURNAL (CARI, FILTER, EKSPOR EXCEL, PRINT)
+             ================================================================== -->
+        <section id="view-list" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Daftar & Pengelolaan Jurnal Mengajar
+              </h3>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-secondary btn-sm" onclick="exportToExcel()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Ekspor Excel (.xls)
+                </button>
+                <button class="btn btn-amber btn-sm" onclick="printAllFilteredJournals()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Cetak / Unduh PDF Daftar
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="openNewJournalForm()">+ Tambah Jurnal</button>
+              </div>
+            </div>
+
+            <!-- BAR PENCARIAN & FILTER -->
+            <div class="filter-bar">
+              <div>
+                <input type="text" id="filterSearch" class="form-control" placeholder="Cari berdasarkan materi, kelas, atau tanggal (YYYY-MM-DD)..." oninput="renderJournalList()" />
+              </div>
+              <div>
+                <select id="filterSemester" class="form-control" onchange="renderJournalList()">
+                  <option value="">Semua Semester</option>
+                  <option value="Ganjil">Semester Ganjil</option>
+                  <option value="Genap">Semester Genap</option>
+                </select>
+              </div>
+              <div>
+                <select id="filterMonth" class="form-control" onchange="renderJournalList()">
+                  <option value="">Semua Bulan</option>
+                  <option value="01">Januari</option>
+                  <option value="02">Februari</option>
+                  <option value="03">Maret</option>
+                  <option value="04">April</option>
+                  <option value="05">Mei</option>
+                  <option value="06">Juni</option>
+                  <option value="07">Juli</option>
+                  <option value="08">Agustus</option>
+                  <option value="09">September</option>
+                  <option value="10">Oktober</option>
+                  <option value="11">November</option>
+                  <option value="12">Desember</option>
+                </select>
+              </div>
+              <div>
+                <button class="btn btn-outline" onclick="resetFilters()">Reset Filter</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Hari & Tanggal</th>
+                    <th>Semester & Kelas</th>
+                    <th>Jam / Alokasi</th>
+                    <th>Materi Pokok Bahasan</th>
+                    <th>Kehadiran</th>
+                    <th style="min-width: 245px;">Aksi Pengelolaan</th>
+                  </tr>
+                </thead>
+                <tbody id="journalTableBody">
+                  <!-- Diisi lewat JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             4. REKAPITULASI JURNAL (BULANAN & SEMESTER)
+             ================================================================== -->
+        <section id="view-recap" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Rekapitulasi Jurnal Mengajar Kimia Kelas X
+              </h3>
+              <div style="display: flex; gap: 0.5rem; align-items: center;">
+                <select id="recapSemesterFilter" class="form-control" style="width: auto;" onchange="renderRecapView()">
+                  <option value="">Semua Semester</option>
+                  <option value="Ganjil">Semester Ganjil</option>
+                  <option value="Genap">Semester Genap</option>
+                </select>
+                <button class="btn btn-primary btn-sm" onclick="printRecapReport()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Cetak Rekap A4
+                </button>
+              </div>
+            </div>
+
+            <!-- REKAP RINGKAS PER SEMESTER -->
+            <div class="stats-grid" style="margin-bottom: 1.5rem;">
+              <div class="stat-card">
+                <div class="stat-icon blue"><strong>G1</strong></div>
+                <div class="stat-details">
+                  <p>Semester Ganjil</p>
+                  <h4 id="recapGanjilCount">0 Pertemuan</h4>
+                  <span id="recapGanjilAttend">Rata-rata hadir: 0%</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon green"><strong>G2</strong></div>
+                <div class="stat-details">
+                  <p>Semester Genap</p>
+                  <h4 id="recapGenapCount">0 Pertemuan</h4>
+                  <span id="recapGenapAttend">Rata-rata hadir: 0%</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon amber"><strong>∑</strong></div>
+                <div class="stat-details">
+                  <p>Total Pertemuan Terfilter</p>
+                  <h4 id="recapTotalCount">0 Pertemuan</h4>
+                  <span id="recapTotalStudents">Total kehadiran siswa</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- GRAFIK PERTEMUAN PER BULAN -->
+            <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.75rem;">Grafik Jumlah Pertemuan Mengajar per Bulan (Januari – Desember)</h4>
+            <div id="monthlyBarChart" class="bar-chart-container">
+              <!-- Diisi JS -->
+            </div>
+
+            <!-- TABEL REKAPITULASI LENGKAP -->
+            <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.75rem;">Tabel Rekapitulasi Seluruh Pertemuan</h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No</th>
+                    <th>Hari, Tanggal</th>
+                    <th>Semester</th>
+                    <th>Kelas</th>
+                    <th>Jam Pelajaran</th>
+                    <th>Materi yang Diajarkan</th>
+                    <th>Hadir</th>
+                    <th>Tidak Hadir</th>
+                    <th>% Hadir</th>
+                  </tr>
+                </thead>
+                <tbody id="recapTableBody">
+                  <!-- Diisi JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             5. HALAMAN PRATINJAU CETAK FORMAL A4 & UNDUH PDF
+             ================================================================== -->
+        <section id="view-print" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                Format Cetak Resmi A4 & Unduh PDF (Hitam Putih Hemat Tinta)
+              </h3>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <select id="printModeSelect" class="form-control" style="width: auto;" onchange="updatePrintPreview()">
+                  <option value="all">Semua Jurnal (Tabel Rekap Lengkap)</option>
+                  <option value="ganjil">Jurnal Semester Ganjil</option>
+                  <option value="genap">Jurnal Semester Genap</option>
+                </select>
+                <button class="btn btn-primary" onclick="triggerBrowserPrint()">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                  Cetak / Simpan Sebagai PDF
+                </button>
+              </div>
+            </div>
+
+            <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.86rem; color: #1e3a8a;">
+              <strong>Petunjuk Unduh PDF & Cetak Hemat Tinta:</strong> Klik tombol <strong>"Cetak / Simpan Sebagai PDF"</strong>. Pada jendela dialog cetak browser, pilih printer Anda untuk mencetak ke kertas <strong>A4</strong>, atau pilih <strong>"Save as PDF / Simpan sebagai PDF"</strong> untuk mengunduh file PDF. Dokumen otomatis diformat hitam-putih bersih dengan Kop SMA Negeri 10 Makassar dan kolom tanda tangan.
+            </div>
+
+            <!-- PRATINJAU DOKUMEN A4 -->
+            <div id="printPreviewContainer" class="print-preview-wrapper">
+              <!-- Diisi otomatis oleh renderPrintDocument() -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================================
+             6. BACKUP, PEMULIHAN DATA & PENGATURAN IDENTITAS
+             ================================================================== -->
+        <section id="view-backup" class="section-view">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                Pengaturan Identitas Kop & Tanda Tangan Cetak
+              </h3>
+            </div>
+
+            <form onsubmit="saveAppSettings(event)">
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="setGuruName">Nama Guru Mata Pelajaran</label>
+                  <input type="text" id="setGuruName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="setGuruNip">NIP Guru (Opsional / Kosongkan jika belum ada)</label>
+                  <input type="text" id="setGuruNip" class="form-control" placeholder="Contoh: 19900512 202221 1 008 atau -" />
+                </div>
+                <div class="form-group">
+                  <label for="setKepsekName">Nama Kepala SMA Negeri 10 Makassar</label>
+                  <input type="text" id="setKepsekName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="setKepsekNip">NIP Kepala Sekolah</label>
+                  <input type="text" id="setKepsekNip" class="form-control" placeholder="Contoh: 19720817 199802 1 003" />
+                </div>
+                <div class="form-group">
+                  <label for="setTahunPelajaran">Tahun Pelajaran Aktif</label>
+                  <input type="text" id="setTahunPelajaran" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="setAlamatSekolah">Alamat Sekolah (Kop Surat)</label>
+                  <input type="text" id="setAlamatSekolah" class="form-control" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Simpan Pengaturan Identitas</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                Backup & Pemulihan Data (Offline File JSON)
+              </h3>
+            </div>
+
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+              Seluruh data jurnal tersimpan otomatis di memori browser (Local Storage) perangkat ini. Sangat disarankan melakukan <strong>Backup Data (.json)</strong> secara berkala untuk disimpan di flashdisk/Google Drive agar data aman saat berpindah laptop atau HP.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.5rem;">
+              <button class="btn btn-secondary" onclick="backupDataJSON()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Unduh Backup Data (.json)
+              </button>
+
+              <label class="btn btn-primary" style="cursor: pointer;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Pulihkan Data dari File (.json)
+                <input type="file" id="restoreFileInput" accept=".json" style="display: none;" onchange="restoreDataJSON(event)" />
+              </label>
+
+              <button class="btn btn-outline" onclick="confirmResetSampleData()">
+                Muat Ulang Contoh Data Kimia Kelas X
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL LIHAT DETAIL JURNAL LENGKAP
+       ======================================================================== -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Detail Jurnal Harian Mengajar</h3>
+        <button class="modal-close" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div id="detailModalBody" class="modal-body">
+        <!-- Diisi JS -->
+      </div>
+      <div class="modal-footer">
+        <button id="btnPrintSingleFromModal" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          Cetak / Unduh PDF Jurnal Ini
+        </button>
+        <button class="btn btn-outline" onclick="closeModal('detailModal')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL KONFIRMASI KUSTOM (PENGGANTI window.confirm)
+       ======================================================================== -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-box modal-sm">
+      <div class="modal-header" style="background: #b91c1c;">
+        <h3 id="confirmModalTitle">Konfirmasi Tindakan</h3>
+        <button class="modal-close" onclick="closeModal('confirmModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="font-size: 0.95rem; color: #1e293b;">Apakah Anda yakin ingin melanjutkan?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('confirmModal')">Batal</button>
+        <button id="confirmModalYesBtn" class="btn btn-danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- AREA KHUSUS CETAK A4 (HANYA TAMPIL SAAT PRINT / SAVE PDF) -->
+  <div id="print-area"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT MURNI (OFFLINE STORAGE, CRUD, DEEP LEARNING, PRINT, EXCEL)
+       ======================================================================== -->
+  <script>
+    // Kunci Local Storage
+    const STORAGE_KEY_JOURNALS = "sman10mks_jurnal_kimia_khaeril_v1";
+    const STORAGE_KEY_SETTINGS = "sman10mks_settings_kimia_khaeril_v1";
+
+    // Pengaturan Default
+    let appSettings = {
+      teacherName: "KHAERIL, S.Pd",
+      teacherNip: "-",
+      principalName: "Kepala SMA Negeri 10 Makassar",
+      principalNip: "........................................",
+      academicYear: "2026/2027",
+      schoolAddress: "Jl. Tamangapa Raya III No. 35, Kec. Manggala, Kota Makassar, Sulawesi Selatan"
+    };
+
+    // Data Jurnal
+    let journals = [];
+    let pendingConfirmCallback = null;
+
+    // Nama Hari & Bulan Bahasa Indonesia
+    const HARI_INDO = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const BULAN_INDO = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    // ========================================================================
+    // CONTOH DATA JURNAL KIMIA KELAS X (FASE E) YANG REALISTIS & LENGKAP
+    // ========================================================================
+    function getSampleJournals() {
+      return [
+        {
+          id: "jrn-sample-1",
+          tanggal: "2026-07-22",
+          hari: "Rabu",
+          guru: "KHAERIL, S.Pd",
+          mapel: "Kimia",
+          kelas: "X.1 (Fase E)",
+          semester: "Ganjil",
+          jam: "Jam ke 1 - 3 (07.30 - 09.45)",
+          alokasi: "3 x 45 Menit (135 Menit)",
+          materi: "Hakikat Ilmu Kimia, Peran Kimia dalam Kehidupan, dan Keselamatan Kerja di Laboratorium",
+          cp: "Pada akhir Fase E, peserta didik memiliki kemampuan untuk memahami konsep struktur atom, ikatan kimia, hukum dasar kimia, serta menerapkan prinsip kimia hijau dan keselamatan kerja di laboratorium dalam memecahkan masalah kehidupan sehari-hari.",
+          tp: "1. Menjelaskan hakikat dan peran ilmu kimia dalam bidang kesehatan, pertanian, dan lingkungan.\n2. Mengidentifikasi simbol-simbol bahaya bahan kimia (MSDS) dan alat-alat dasar laboratorium.\n3. Menerapkan prosedur keselamatan kerja (K3) saat berada di laboratorium kimia.",
+          model: "Discovery Learning & Observasi Laboratorium",
+          pendekatanUmum: "Pembelajaran Mendalam (Deep Learning) Kontekstual",
+          deepLearning: {
+            mindful: {
+              active: true,
+              note: "Siswa diajak menyadari pentingnya ketelitian, kehati-hatian, dan tanggung jawab keselamatan diri maupun teman saat berinteraksi dengan zat kimia."
+            },
+            meaningful: {
+              active: true,
+              note: "Mengaitkan produk kimia rumah tangga (sabun, pembersih, obat-obatan) dengan simbol peringatan bahaya pada kemasan sehari-hari."
+            },
+            joyful: {
+              active: true,
+              note: "Permainan tebak cepat simbol bahaya kimia dan tur eksplorasi alat-alat gelas laboratorium secara berkelompok."
+            },
+            memahami: {
+              active: true,
+              note: "Siswa menganalisis studi kasus kecelakaan kecil di lab dan memahami fungsi masing-masing alat pelindung diri (APD) serta alat ukur kimia."
+            },
+            mengaplikasikan: {
+              active: true,
+              note: "Siswa mengelompokkan label bahan kimia berdasarkan tingkat bahayanya (flammable, corrosive, toxic) pada LKPD."
+            },
+            merefleksikan: {
+              active: true,
+              note: "Siswa menuliskan komitmen pribadi dalam menjaga keselamatan dan kebersihan laboratorium pada kartu refleksi."
+            }
+          },
+          pendahuluan: "Guru membuka pelajaran dengan salam, doa, dan mengecek kehadiran. Guru menunjukkan botol cairan pembersih lantai dengan simbol korosif sebagai apersepsi pemantik, lalu menyampaikan tujuan pembelajaran.",
+          inti: "1. Stimulasi: Siswa mengamati video singkat dan kemasan produk rumah tangga.\n2. Identifikasi Masalah: Siswa merumuskan pertanyaan terkait arti simbol bahaya dan aturan K3 lab.\n3. Pengumpulan Data: Siswa berdiskusi dalam kelompok mengidentifikasi alat laboratorium dan simbol MSDS.\n4. Pembuktian & Presentasi: Perwakilan kelompok mempresentasikan SOP penanganan tumpahan zat kimia ringan.",
+          penutup: "Guru bersama siswa menyimpulkan aturan utama keselamatan laboratorium kimia. Siswa mengisi refleksi singkat, guru memberikan apresiasi dan menginformasikan materi pertemuan berikutnya tentang Metode Ilmiah.",
+          asesmen: "Asesmen Diagnostik Non-Kognitif, Observasi Sikap Kerja Kelompok, dan Penilaian LKPD Simbol Bahan Kimia.",
+          totalSiswa: 36,
+          hadir: 36,
+          tidakHadir: 0,
+          ketKehadiran: "Nihil (Hadir 100%)",
+          kendala: "Sebagian siswa masih perlu pembiasaan membedakan nama gelas kimia (beaker glass) dan labu Erlenmeyer.",
+          refleksi: "Pertemuan berjalan sangat antusias. Pada pertemuan berikutnya perlu disediakan kartu bergambar alat laboratorium sebagai penguatan visual."
+        },
+        {
+          id: "jrn-sample-2",
+          tanggal: "2026-08-19",
+          hari: "Rabu",
+          guru: "KHAERIL, S.Pd",
+          mapel: "Kimia",
+          kelas: "X.2 (Fase E)",
+          semester: "Ganjil",
+          jam: "Jam ke 4 - 6 (10.00 - 12.15)",
+          alokasi: "3 x 45 Menit (135 Menit)",
+          materi: "Struktur Atom, Partikel Penyusun Atom, Nomor Atom, Nomor Massa, dan Isotop",
+          cp: "Pada akhir Fase E, peserta didik mampu memahami struktur atom dan hubungannya dengan sifat keperiodikan unsur serta aplikasinya dalam nanoteknologi.",
+          tp: "1. Menentukan jumlah proton, elektron, dan neutron suatu atom netral maupun ion berdasarkan notasi unsur.\n2. Membedakan pengertian isotop, isobar, dan isoton melalui analisis data unsur.",
+          model: "Problem Based Learning (PBL)",
+          pendekatanUmum: "Pembelajaran Mendalam (Deep Learning) & Literasi Sains",
+          deepLearning: {
+            mindful: {
+              active: true,
+              note: "Latihan fokus 2 menit sebelum memulai perhitungan partikel subatomik agar siswa teliti membedakan muatan kation dan anion."
+            },
+            meaningful: {
+              active: true,
+              note: "Membahas pemanfaatan isotop radioaktif (seperti Karbon-14 untuk penentuan umur fosil dan Kobalt-60 dalam terapi medis)."
+            },
+            joyful: {
+              active: true,
+              note: "Simulasi menyusun model atom menggunakan kancing warna-warni (merah = proton, biru = neutron, kuning = elektron)."
+            },
+            memahami: {
+              active: true,
+              note: "Siswa memahami konsep bahwa identitas suatu unsur ditentukan oleh jumlah proton (nomor atom) yang tidak berubah."
+            },
+            mengaplikasikan: {
+              active: true,
+              note: "Siswa menghitung komposisi partikel pada 10 notasi atom dan ion serta mengelompokkan pasangan isotop, isobar, dan isoton."
+            },
+            merefleksikan: {
+              active: true,
+              note: "Siswa melakukan peer-review hasil pekerjaan teman sebangku dan merefleksikan bagian yang masih sering keliru."
+            }
+          },
+          pendahuluan: "Salam, doa, presensi siswa. Guru mengulas kembali perkembangan model atom Dalton hingga Bohr, lalu memantik rasa ingin tahu tentang bagaimana ilmuwan mengetahui usia fosil purba menggunakan isotop Karbon.",
+          inti: "1. Orientasi Masalah: Siswa membaca artikel singkat tentang pemanfaatan isotop dalam bidang kesehatan dan arkeologi.\n2. Organisasi Belajar: Siswa dibagi menjadi 6 kelompok heterogen.\n3. Penyelidikan: Siswa mengerjakan tantangan kartu notasi unsur dan menyusun model partikel subatomik.\n4. Penyajian Hasil: Kelompok memaparkan perbedaan isotop, isobar, dan isoton di papan tulis.",
+          penutup: "Penguatan konsep oleh guru mengenai cara cepat menentukan elektron pada ion positif dan negatif. Kuis keluar (exit ticket) 3 soal singkat dan doa penutup.",
+          asesmen: "LKPD Struktur Atom, Penilaian Kinerja Diskusi, dan Kuis Formatif (Exit Ticket).",
+          totalSiswa: 36,
+          hadir: 34,
+          tidakHadir: 2,
+          ketKehadiran: "1 Sakit (Muh. Fadil), 1 Izin (Nurul Hikmah)",
+          kendala: "Beberapa siswa sempat tertukar antara penambahan dan pengurangan elektron pada ion negatif (anion).",
+          refleksi: "Diberikan analogi bahwa elektron bermuatan negatif sehingga menerima elektron membuat atom lebih negatif. Siswa yang sakit akan diberikan modul ringkas."
+        },
+        {
+          id: "jrn-sample-3",
+          tanggal: "2026-11-18",
+          hari: "Rabu",
+          guru: "KHAERIL, S.Pd",
+          mapel: "Kimia",
+          kelas: "X.1 (Fase E)",
+          semester: "Ganjil",
+          jam: "Jam ke 1 - 3 (07.30 - 09.45)",
+          alokasi: "3 x 45 Menit (135 Menit)",
+          materi: "Prinsip Kimia Hijau (Green Chemistry) dalam Mendukung Upaya Pelestarian Lingkungan",
+          cp: "Pada akhir Fase E, peserta didik mampu memahami prinsip-prinsip kimia hijau dalam kehidupan sehari-hari dan merancang solusi sederhana untuk mengurangi dampak pencemaran lingkungan.",
+          tp: "1. Menganalisis 12 prinsip kimia hijau dalam proses industri dan kehidupan sehari-hari.\n2. Merancang kampanye atau solusi sederhana penerapan prinsip kimia hijau di lingkungan sekolah (SMA Negeri 10 Makassar).",
+          model: "Project Based Learning (PjBL)",
+          pendekatanUmum: "Pembelajaran Mendalam (Deep Learning) Berbasis Proyek Lingkungan",
+          deepLearning: {
+            mindful: {
+              active: true,
+              note: "Mengajak siswa mengamati kondisi sampah plastik dan limbah rumah tangga di sekitar Makassar untuk menumbuhkan kepedulian ekologis."
+            },
+            meaningful: {
+              active: true,
+              note: "Siswa menghubungkan prinsip pencegahan limbah dan penggunaan bahan terbarukan dengan aksi nyata di sekolah dan rumah."
+            },
+            joyful: {
+              active: true,
+              note: "Kolaborasi kreatif merancang poster infografis dan gagasan pembuatan eco-enzyme dari kulit buah."
+            },
+            memahami: {
+              active: true,
+              note: "Siswa mengkaji 12 prinsip kimia hijau dan membandingkan reaksi kimia konvensional dengan reaksi ramah lingkungan."
+            },
+            mengaplikasikan: {
+              active: true,
+              note: "Siswa menyusun rancangan proyek mini pembuatan bioplastik/eco-enzyme berdasarkan prinsip kimia hijau."
+            },
+            merefleksikan: {
+              active: true,
+              note: "Presentasi galeri (gallery walk) di mana setiap kelompok memberikan umpan balik konstruktif terhadap rancangan proyek kelompok lain."
+            }
+          },
+          pendahuluan: "Guru menyapa siswa, berdoa, dan memeriksa kehadiran. Guru menayangkan foto kondisi pencemaran mikroplastik di perairan pesisir Makassar sebagai pemantik diskusi.",
+          inti: "1. Pertanyaan Mendasar: Bagaimana ilmu kimia berperan mencegah pencemaran sejak dari sumbernya?\n2. Mendesain Perencanaan Proyek: Kelompok memilih 2 prinsip kimia hijau untuk diterapkan dalam proyek mini.\n3. Penyusunan Jadwal & Monitoring: Guru membimbing rancangan alat/bahan ramah lingkungan.\n4. Presentasi Gagasan: Setiap kelompok memaparkan rancangan proyeknya.",
+          penutup: "Guru mengapresiasi ide-ide kreatif siswa, menyimpulkan esensi 12 prinsip kimia hijau, dan mengingatkan persiapan alat praktikum pekan depan.",
+          asesmen: "Rubrik Penilaian Rancangan Proyek Kimia Hijau, Observasi Kolaborasi, dan Presentasi Kelompok.",
+          totalSiswa: 36,
+          hadir: 35,
+          tidakHadir: 1,
+          ketKehadiran: "1 Izin (A. Rian - Lomba Olahraga)",
+          kendala: "Waktu diskusi kelompok berjalan sangat dinamis sehingga sesi presentasi kelompok terakhir dipadatkan menjadi 5 menit.",
+          refleksi: "Pengaturan timer per kelompok pada layar akan membantu efisiensi waktu presentasi pada pertemuan selanjutnya."
+        }
+      ];
+    }
+
+    // ========================================================================
+    // INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+    // ========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAppData();
+      startRealtimeClock();
+      setDefaultFormDate();
+      syncSettingsToUI();
+      refreshAllViews();
+    });
+
+    function loadAppData() {
+      try {
+        const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (savedSettings) {
+          appSettings = { ...appSettings, ...JSON.parse(savedSettings) };
+        }
+
+        const savedJournals = localStorage.getItem(STORAGE_KEY_JOURNALS);
+        if (savedJournals) {
+          journals = JSON.parse(savedJournals);
+        } else {
+          // Muat contoh jurnal Kimia Kelas X pada penggunaan pertama
+          journals = getSampleJournals();
+          saveJournalsToStorage();
+        }
+      } catch (err) {
+        console.error("Gagal memuat data dari LocalStorage:", err);
+        journals = getSampleJournals();
+      }
+    }
+
+    function saveJournalsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_JOURNALS, JSON.stringify(journals));
+      } catch (err) {
+        showToast("Gagal menyimpan ke penyimpanan lokal browser.", "error");
+      }
+    }
+
+    function syncSettingsToUI() {
+      document.getElementById("dashTeacherName").textContent = appSettings.teacherName;
+      document.getElementById("dashAcademicYear").textContent = appSettings.academicYear;
+
+      document.getElementById("setGuruName").value = appSettings.teacherName;
+      document.getElementById("setGuruNip").value = appSettings.teacherNip;
+      document.getElementById("setKepsekName").value = appSettings.principalName;
+      document.getElementById("setKepsekNip").value = appSettings.principalNip;
+      document.getElementById("setTahunPelajaran").value = appSettings.academicYear;
+      document.getElementById("setAlamatSekolah").value = appSettings.schoolAddress;
+
+      const fGuruInput = document.getElementById("fGuru");
+      if (fGuruInput && !document.getElementById("editJournalId").value) {
+        fGuruInput.value = appSettings.teacherName;
+      }
+    }
+
+    function saveAppSettings(e) {
+      e.preventDefault();
+      appSettings.teacherName = document.getElementById("setGuruName").value.trim() || "KHAERIL, S.Pd";
+      appSettings.teacherNip = document.getElementById("setGuruNip").value.trim() || "-";
+      appSettings.principalName = document.getElementById("setKepsekName").value.trim() || "Kepala SMA Negeri 10 Makassar";
+      appSettings.principalNip = document.getElementById("setKepsekNip").value.trim() || "-";
+      appSettings.academicYear = document.getElementById("setTahunPelajaran").value.trim() || "2026/2027";
+      appSettings.schoolAddress = document.getElementById("setAlamatSekolah").value.trim();
+
+      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
+      syncSettingsToUI();
+      refreshAllViews();
+      showToast("Pengaturan identitas kop & tanda tangan berhasil disimpan!");
+    }
+
+    // ========================================================================
+    // JAM & TANGGAL OTOMATIS (WITA - MAKASSAR)
+    // ========================================================================
+    function startRealtimeClock() {
+      function updateClock() {
+        const now = new Date();
+        const dayName = HARI_INDO[now.getDay()];
+        const dateNum = now.getDate();
+        const monthName = BULAN_INDO[now.getMonth()];
+        const yearNum = now.getFullYear();
+
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+
+        document.getElementById("liveDate").textContent = `${dayName}, ${dateNum} ${monthName} ${yearNum}`;
+        document.getElementById("liveTime").textContent = `${hh}:${mm}:${ss} WITA`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    // ========================================================================
+    // NAVIGASI ANTAR HALAMAN & SIDEBAR RESPONSIF
+    // ========================================================================
+    function switchView(viewId) {
+      document.querySelectorAll(".section-view").forEach(sec => sec.classList.remove("active"));
+      const targetEl = document.getElementById(viewId);
+      if (targetEl) targetEl.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.target === viewId);
+      });
+
+      const titles = {
+        "view-dashboard": "Dashboard Utama",
+        "view-form": "Formulir Jurnal Harian",
+        "view-list": "Daftar & Kelola Jurnal",
+        "view-recap": "Rekapitulasi Jurnal",
+        "view-print": "Cetak Laporan & Unduh PDF",
+        "view-backup": "Backup & Pengaturan"
+      };
+      document.getElementById("topbarTitle").textContent = titles[viewId] || "Jurnal Mengajar";
+
+      if (viewId === "view-print") {
+        updatePrintPreview();
+      } else if (viewId === "view-recap") {
+        renderRecapView();
+      } else if (viewId === "view-list") {
+        renderJournalList();
+      } else if (viewId === "view-dashboard") {
+        renderDashboard();
+      }
+
+      toggleSidebar(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebarOverlay");
+      if (open) {
+        sidebar.classList.add("open");
+        overlay.classList.add("open");
+      } else {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+      }
+    }
+
+    // ========================================================================
+    // LOGIKA FORMULIR PENGISIAN & EDIT JURNAL HARIAN
+    // ========================================================================
+    function setDefaultFormDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const dateStr = `${yyyy}-${mm}-${dd}`;
+
+      document.getElementById("fTanggal").value = dateStr;
+      document.getElementById("fHari").value = HARI_INDO[now.getDay()];
+
+      // Otomatis tebak semester berdasarkan bulan (Jul-Des = Ganjil, Jan-Jun = Genap)
+      const monthNum = now.getMonth() + 1;
+      document.getElementById("fSemester").value = monthNum >= 7 ? "Ganjil" : "Genap";
+    }
+
+    function updateDayNameFromDate() {
+      const dateVal = document.getElementById("fTanggal").value;
+      if (!dateVal) return;
+      const parts = dateVal.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (!isNaN(d.getTime())) {
+        document.getElementById("fHari").value = HARI_INDO[d.getDay()];
+      }
+    }
+
+    function syncAttendance(changedField) {
+      const totalEl = document.getElementById("fTotalSiswa");
+      const hadirEl = document.getElementById("fHadir");
+      const absenEl = document.getElementById("fTidakHadir");
+
+      let total = parseInt(totalEl.value) || 0;
+      let hadir = parseInt(hadirEl.value) || 0;
+      let absen = parseInt(absenEl.value) || 0;
+
+      if (changedField === "total" || changedField === "hadir") {
+        if (hadir > total) hadir = total;
+        hadirEl.value = hadir;
+        absenEl.value = Math.max(0, total - hadir);
+      } else if (changedField === "absen") {
+        if (absen > total) absen = total;
+        absenEl.value = absen;
+        hadirEl.value = Math.max(0, total - absen);
+      }
+    }
+
+    function fillTemplateCP() {
+      document.getElementById("fCP").value =
+        "Pada akhir Fase E, peserta didik memiliki kemampuan untuk memahami konsep kimia dalam kehidupan sehari-hari, struktur atom dan sistem periodik unsur, ikatan kimia, hukum-hukum dasar kimia, serta menerapkan prinsip kimia hijau dan keselamatan kerja di laboratorium melalui keterampilan proses sains.";
+      showToast("Template CP Kimia Fase E berhasil dimasukkan.");
+    }
+
+    function openNewJournalForm() {
+      resetJournalForm();
+      switchView("view-form");
+    }
+
+    function resetJournalForm() {
+      document.getElementById("journalForm").reset();
+      document.getElementById("editJournalId").value = "";
+      document.getElementById("formHeaderTitle").innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        Formulir Pengisian Jurnal Harian Mengajar
+      `;
+      document.getElementById("fGuru").value = appSettings.teacherName;
+      document.getElementById("fMapel").value = "Kimia";
+      document.getElementById("fKelas").value = "X.1 (Fase E)";
+      document.getElementById("fAlokasi").value = "3 x 45 Menit (135 Menit)";
+      document.getElementById("fPendekatanUmum").value = "Pembelajaran Mendalam (Deep Learning) Berbasis Kontekstual";
+      document.getElementById("fTotalSiswa").value = 36;
+      document.getElementById("fHadir").value = 36;
+      document.getElementById("fTidakHadir").value = 0;
+
+      // Centang default komponen Pembelajaran Mendalam
+      ["chkMindful", "chkMeaningful", "chkJoyful", "chkMemahami", "chkMengaplikasikan", "chkMerefleksikan"].forEach(id => {
+        document.getElementById(id).checked = true;
+      });
+
+      setDefaultFormDate();
+    }
+
+    function saveJournal(e) {
+      e.preventDefault();
+
+      const editId = document.getElementById("editJournalId").value;
+      const journalObj = {
+        id: editId || "jrn-" + Date.now(),
+        tanggal: document.getElementById("fTanggal").value,
+        hari: document.getElementById("fHari").value.trim(),
+        guru: document.getElementById("fGuru").value.trim(),
+        mapel: document.getElementById("fMapel").value.trim(),
+        kelas: document.getElementById("fKelas").value.trim(),
+        semester: document.getElementById("fSemester").value,
+        jam: document.getElementById("fJam").value.trim(),
+        alokasi: document.getElementById("fAlokasi").value.trim(),
+        materi: document.getElementById("fMateri").value.trim(),
+        cp: document.getElementById("fCP").value.trim(),
+        tp: document.getElementById("fTP").value.trim(),
+        model: document.getElementById("fModel").value.trim(),
+        pendekatanUmum: document.getElementById("fPendekatanUmum").value.trim(),
+        deepLearning: {
+          mindful: {
+            active: document.getElementById("chkMindful").checked,
+            note: document.getElementById("txtMindful").value.trim()
+          },
+          meaningful: {
+            active: document.getElementById("chkMeaningful").checked,
+            note: document.getElementById("txtMeaningful").value.trim()
+          },
+          joyful: {
+            active: document.getElementById("chkJoyful").checked,
+            note: document.getElementById("txtJoyful").value.trim()
+          },
+          memahami: {
+            active: document.getElementById("chkMemahami").checked,
+            note: document.getElementById("txtMemahami").value.trim()
+          },
+          mengaplikasikan: {
+            active: document.getElementById("chkMengaplikasikan").checked,
+            note: document.getElementById("txtMengaplikasikan").value.trim()
+          },
+          merefleksikan: {
+            active: document.getElementById("chkMerefleksikan").checked,
+            note: document.getElementById("txtMerefleksikan").value.trim()
+          }
+        },
+        pendahuluan: document.getElementById("fPendahuluan").value.trim(),
+        inti: document.getElementById("fInti").value.trim(),
+        penutup: document.getElementById("fPenutup").value.trim(),
+        asesmen: document.getElementById("fAsesmen").value.trim(),
+        totalSiswa: parseInt(document.getElementById("fTotalSiswa").value) || 0,
+        hadir: parseInt(document.getElementById("fHadir").value) || 0,
+        tidakHadir: parseInt(document.getElementById("fTidakHadir").value) || 0,
+        ketKehadiran: document.getElementById("fKetKehadiran").value.trim() || "-",
+        kendala: document.getElementById("fKendala").value.trim() || "Tidak ada kendala berarti.",
+        refleksi: document.getElementById("fRefleksi").value.trim()
+      };
+
+      if (editId) {
+        const idx = journals.findIndex(j => j.id === editId);
+        if (idx !== -1) {
+          journals[idx] = journalObj;
+          showToast("Jurnal harian berhasil diperbarui!");
+        }
+      } else {
+        journals.unshift(journalObj);
+        showToast("Jurnal harian baru berhasil disimpan!");
+      }
+
+      // Urutkan berdasarkan tanggal terbaru
+      journals.sort((a, b) => b.tanggal.localeCompare(a.tanggal));
+      saveJournalsToStorage();
+      refreshAllViews();
+      switchView("view-list");
+    }
+
+    function editJournal(id) {
+      const j = journals.find(item => item.id === id);
+      if (!j) return;
+
+      document.getElementById("editJournalId").value = j.id;
+      document.getElementById("formHeaderTitle").innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+        Edit Jurnal Mengajar (${formatIndoDate(j.tanggal)})
+      `;
+
+      document.getElementById("fTanggal").value = j.tanggal;
+      document.getElementById("fHari").value = j.hari;
+      document.getElementById("fGuru").value = j.guru;
+      document.getElementById("fMapel").value = j.mapel;
+      document.getElementById("fKelas").value = j.kelas;
+      document.getElementById("fSemester").value = j.semester;
+      document.getElementById("fJam").value = j.jam;
+      document.getElementById("fAlokasi").value = j.alokasi;
+      document.getElementById("fMateri").value = j.materi;
+      document.getElementById("fCP").value = j.cp;
+      document.getElementById("fTP").value = j.tp;
+      document.getElementById("fModel").value = j.model;
+      document.getElementById("fPendekatanUmum").value = j.pendekatanUmum || "";
+
+      const dl = j.deepLearning || {};
+      document.getElementById("chkMindful").checked = !!(dl.mindful && dl.mindful.active);
+      document.getElementById("txtMindful").value = (dl.mindful && dl.mindful.note) || "";
+      document.getElementById("chkMeaningful").checked = !!(dl.meaningful && dl.meaningful.active);
+      document.getElementById("txtMeaningful").value = (dl.meaningful && dl.meaningful.note) || "";
+      document.getElementById("chkJoyful").checked = !!(dl.joyful && dl.joyful.active);
+      document.getElementById("txtJoyful").value = (dl.joyful && dl.joyful.note) || "";
+
+      document.getElementById("chkMemahami").checked = !!(dl.memahami && dl.memahami.active);
+      document.getElementById("txtMemahami").value = (dl.memahami && dl.memahami.note) || "";
+      document.getElementById("chkMengaplikasikan").checked = !!(dl.mengaplikasikan && dl.mengaplikasikan.active);
+      document.getElementById("txtMengaplikasikan").value = (dl.mengaplikasikan && dl.mengaplikasikan.note) || "";
+      document.getElementById("chkMerefleksikan").checked = !!(dl.merefleksikan && dl.merefleksikan.active);
+      document.getElementById("txtMerefleksikan").value = (dl.merefleksikan && dl.merefleksikan.note) || "";
+
+      document.getElementById("fPendahuluan").value = j.pendahuluan;
+      document.getElementById("fInti").value = j.inti;
+      document.getElementById("fPenutup").value = j.penutup;
+      document.getElementById("fAsesmen").value = j.asesmen;
+      document.getElementById("fTotalSiswa").value = j.totalSiswa;
+      document.getElementById("fHadir").value = j.hadir;
+      document.getElementById("fTidakHadir").value = j.tidakHadir;
+      document.getElementById("fKetKehadiran").value = j.ketKehadiran || "";
+      document.getElementById("fKendala").value = j.kendala || "";
+      document.getElementById("fRefleksi").value = j.refleksi || "";
+
+      switchView("view-form");
+    }
+
+    function deleteJournal(id) {
+      const target = journals.find(j => j.id === id);
+      if (!target) return;
+
+      openConfirmDialog(
+        "Hapus Jurnal Mengajar",
+        `Apakah Anda yakin ingin menghapus jurnal tanggal ${formatIndoDate(target.tanggal)} dengan materi "${target.materi}"?`,
+        () => {
+          journals = journals.filter(j => j.id !== id);
+          saveJournalsToStorage();
+          refreshAllViews();
+          showToast("Jurnal berhasil dihapus.", "warning");
+        }
+      );
+    }
+
+    // ========================================================================
+    // RENDER DASHBOARD, DAFTAR JURNAL & REKAPITULASI
+    // ========================================================================
+    function refreshAllViews() {
+      renderDashboard();
+      renderJournalList();
+      renderRecapView();
+      updatePrintPreview();
+    }
+
+    function renderDashboard() {
+      const total = journals.length;
+      document.getElementById("statTotalJournals").textContent = total;
+
+      const now = new Date();
+      const curYearMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const monthCount = journals.filter(j => j.tanggal && j.tanggal.startsWith(curYearMonth)).length;
+      document.getElementById("statMonthJournals").textContent = monthCount;
+      document.getElementById("statCurrentMonthLabel").textContent = `${BULAN_INDO[now.getMonth()]} ${now.getFullYear()}`;
+
+      // Rata-rata kehadiran
+      let sumHadir = 0;
+      let sumTotal = 0;
+      let ganjilCount = 0;
+      let genapCount = 0;
+
+      journals.forEach(j => {
+        sumHadir += Number(j.hadir) || 0;
+        sumTotal += Number(j.totalSiswa) || 0;
+        if (j.semester === "Ganjil") ganjilCount++;
+        if (j.semester === "Genap") genapCount++;
+      });
+
+      const avgAttend = sumTotal > 0 ? Math.round((sumHadir / sumTotal) * 100) : 0;
+      document.getElementById("statAttendanceRate").textContent = `${avgAttend}%`;
+      document.getElementById("statSemesterSplit").textContent = `${ganjilCount} / ${genapCount}`;
+
+      // Tabel Ringkasan Terbaru (Maksimal 5 terbaru)
+      const tbody = document.getElementById("recentJournalsBody");
+      if (journals.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:1.5rem; color:#64748b;">Belum ada catatan jurnal. Silakan klik tombol "Tulis Jurnal Baru".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = journals.slice(0, 5).map(j => {
+        const dlBadges = getDeepLearningBadges(j.deepLearning);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(j.hari)}</strong><br><span style="font-size:0.8rem; color:#64748b;">${formatIndoDate(j.tanggal)}</span></td>
+            <td><span class="badge badge-blue">${escapeHtml(j.kelas)}</span><br><span style="font-size:0.78rem; color:#475569;">${escapeHtml(j.jam)}</span></td>
+            <td><strong>${escapeHtml(j.materi)}</strong></td>
+            <td>${dlBadges}</td>
+            <td><span class="badge badge-green">${j.hadir}/${j.totalSiswa} Hadir</span></td>
+            <td>
+              <div class="action-group">
+                <button class="btn btn-outline btn-sm" onclick="viewJournalDetail('${j.id}')" title="Lihat Detail">Lihat</button>
+                <button class="btn btn-primary btn-sm" onclick="printSingleJournal('${j.id}')" title="Cetak A4">Cetak</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function getFilteredJournals() {
+      const search = document.getElementById("filterSearch").value.toLowerCase().trim();
+      const sem = document.getElementById("filterSemester").value;
+      const month = document.getElementById("filterMonth").value;
+
+      return journals.filter(j => {
+        const matchSearch = !search ||
+          (j.materi && j.materi.toLowerCase().includes(search)) ||
+          (j.tanggal && j.tanggal.includes(search)) ||
+          (j.kelas && j.kelas.toLowerCase().includes(search)) ||
+          (j.hari && j.hari.toLowerCase().includes(search));
+
+        const matchSem = !sem || j.semester === sem;
+        const jMonth = j.tanggal ? j.tanggal.split("-")[1] : "";
+        const matchMonth = !month || jMonth === month;
+
+        return matchSearch && matchSem && matchMonth;
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById("filterSearch").value = "";
+      document.getElementById("filterSemester").value = "";
+      document.getElementById("filterMonth").value = "";
+      renderJournalList();
+    }
+
+    function renderJournalList() {
+      const filtered = getFilteredJournals();
+      const tbody = document.getElementById("journalTableBody");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:2rem; color:#64748b;">Tidak ada jurnal yang sesuai dengan kriteria pencarian/filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((j, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(j.hari)}</strong><br><span style="font-size:0.8rem; color:#64748b;">${formatIndoDate(j.tanggal)}</span></td>
+          <td>
+            <span class="badge ${j.semester === 'Ganjil' ? 'badge-blue' : 'badge-amber'}">Sem. ${escapeHtml(j.semester)}</span><br>
+            <strong style="font-size:0.84rem;">${escapeHtml(j.kelas)}</strong>
+          </td>
+          <td>${escapeHtml(j.jam)}<br><span style="font-size:0.78rem; color:#64748b;">${escapeHtml(j.alokasi)}</span></td>
+          <td>
+            <strong>${escapeHtml(j.materi)}</strong>
+            <div style="font-size:0.78rem; color:#475569; margin-top:3px;">Model: ${escapeHtml(j.model)}</div>
+          </td>
+          <td>
+            <span class="badge badge-green">Hadir: ${j.hadir}</span>
+            ${j.tidakHadir > 0 ? `<span class="badge badge-amber">Absen: ${j.tidakHadir}</span>` : ''}
+          </td>
+          <td>
+            <div class="action-group">
+              <button class="btn btn-outline btn-sm" onclick="viewJournalDetail('${j.id}')">Lihat</button>
+              <button class="btn btn-amber btn-sm" onclick="editJournal('${j.id}')">Edit</button>
+              <button class="btn btn-primary btn-sm" onclick="printSingleJournal('${j.id}')">Cetak/PDF</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteJournal('${j.id}')">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderRecapView() {
+      const semFilter = document.getElementById("recapSemesterFilter").value;
+      const list = semFilter ? journals.filter(j => j.semester === semFilter) : journals;
+
+      // Hitung Ganjil vs Genap keseluruhan
+      const ganjilList = journals.filter(j => j.semester === "Ganjil");
+      const genapList = journals.filter(j => j.semester === "Genap");
+
+      const calcAvg = arr => {
+        let h = 0, t = 0;
+        arr.forEach(x => { h += Number(x.hadir) || 0; t += Number(x.totalSiswa) || 0; });
+        return t > 0 ? Math.round((h / t) * 100) : 0;
+      };
+
+      document.getElementById("recapGanjilCount").textContent = `${ganjilList.length} Pertemuan`;
+      document.getElementById("recapGanjilAttend").textContent = `Rata-rata hadir: ${calcAvg(ganjilList)}%`;
+
+      document.getElementById("recapGenapCount").textContent = `${genapList.length} Pertemuan`;
+      document.getElementById("recapGenapAttend").textContent = `Rata-rata hadir: ${calcAvg(genapList)}%`;
+
+      document.getElementById("recapTotalCount").textContent = `${list.length} Pertemuan`;
+      document.getElementById("recapTotalStudents").textContent = `Rata-rata hadir: ${calcAvg(list)}%`;
+
+      // Hitung per bulan (01..12)
+      const monthCounts = Array(12).fill(0);
+      list.forEach(j => {
+        if (j.tanggal) {
+          const mIdx = parseInt(j.tanggal.split("-")[1], 10) - 1;
+          if (mIdx >= 0 && mIdx < 12) monthCounts[mIdx]++;
+        }
+      });
+
+      const maxVal = Math.max(...monthCounts, 1);
+      const chartContainer = document.getElementById("monthlyBarChart");
+      chartContainer.innerHTML = monthCounts.map((count, i) => {
+        const heightPct = Math.round((count / maxVal) * 125);
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${count}</span>
+            <div class="bar-fill" style="height: ${Math.max(heightPct, 4)}px;" title="${BULAN_INDO[i]}: ${count} pertemuan"></div>
+            <span class="bar-label">${BULAN_INDO[i].slice(0, 3)}</span>
+          </div>
+        `;
+      }).join("");
+
+      // Tabel Rekap
+      const tbody = document.getElementById("recapTableBody");
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:1.5rem; color:#64748b;">Belum ada data jurnal pada filter semester ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((j, idx) => {
+        const pct = j.totalSiswa > 0 ? Math.round((j.hadir / j.totalSiswa) * 100) : 0;
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${escapeHtml(j.hari)}, ${formatIndoDate(j.tanggal)}</td>
+            <td>${escapeHtml(j.semester)}</td>
+            <td>${escapeHtml(j.kelas)}</td>
+            <td>${escapeHtml(j.jam)}</td>
+            <td><strong>${escapeHtml(j.materi)}</strong></td>
+            <td style="text-align:center;">${j.hadir}</td>
+            <td style="text-align:center;">${j.tidakHadir}</td>
+            <td style="text-align:center;"><strong>${pct}%</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ========================================================================
+    // MODAL LIHAT DETAIL JURNAL
+    // ========================================================================
+    function viewJournalDetail(id) {
+      const j = journals.find(item => item.id === id);
+      if (!j) return;
+
+      const dl = j.deepLearning || {};
+      const body = document.getElementById("detailModalBody");
+
+      body.innerHTML = `
+        <table class="detail-table">
+          <tr><th>Hari & Tanggal</th><td>${escapeHtml(j.hari)}, ${formatIndoDate(j.tanggal)}</td></tr>
+          <tr><th>Nama Guru</th><td>${escapeHtml(j.guru)}</td></tr>
+          <tr><th>Mata Pelajaran / Kelas</th><td>${escapeHtml(j.mapel)} — ${escapeHtml(j.kelas)} (Semester ${escapeHtml(j.semester)})</td></tr>
+          <tr><th>Jam & Alokasi Waktu</th><td>${escapeHtml(j.jam)} (${escapeHtml(j.alokasi)})</td></tr>
+          <tr><th>Materi Pokok Bahasan</th><td><strong>${escapeHtml(j.materi)}</strong></td></tr>
+          <tr><th>Capaian Pembelajaran (CP)</th><td>${nl2br(escapeHtml(j.cp))}</td></tr>
+          <tr><th>Tujuan Pembelajaran (TP)</th><td>${nl2br(escapeHtml(j.tp))}</td></tr>
+          <tr><th>Model / Metode</th><td>${escapeHtml(j.model)}</td></tr>
+          <tr><th>Pendekatan Mendalam</th><td>
+            <strong>Prinsip:</strong><br>
+            • <em>Berkesadaran (Mindful):</em> ${dl.mindful?.active ? escapeHtml(dl.mindful.note || 'Diterapkan') : 'Tidak dicentang'}<br>
+            • <em>Bermakna (Meaningful):</em> ${dl.meaningful?.active ? escapeHtml(dl.meaningful.note || 'Diterapkan') : 'Tidak dicentang'}<br>
+            • <em>Menggembirakan (Joyful):</em> ${dl.joyful?.active ? escapeHtml(dl.joyful.note || 'Diterapkan') : 'Tidak dicentang'}<br><br>
+            <strong>Pengalaman Belajar:</strong><br>
+            • <em>Memahami:</em> ${dl.memahami?.active ? escapeHtml(dl.memahami.note || 'Diterapkan') : 'Tidak dicentang'}<br>
+            • <em>Mengaplikasikan:</em> ${dl.mengaplikasikan?.active ? escapeHtml(dl.mengaplikasikan.note || 'Diterapkan') : 'Tidak dicentang'}<br>
+            • <em>Merefleksikan:</em> ${dl.merefleksikan?.active ? escapeHtml(dl.merefleksikan.note || 'Diterapkan') : 'Tidak dicentang'}
+          </td></tr>
+          <tr><th>Kegiatan Pendahuluan</th><td>${nl2br(escapeHtml(j.pendahuluan))}</td></tr>
+          <tr><th>Kegiatan Inti</th><td>${nl2br(escapeHtml(j.inti))}</td></tr>
+          <tr><th>Kegiatan Penutup</th><td>${nl2br(escapeHtml(j.penutup))}</td></tr>
+          <tr><th>Asesmen Pembelajaran</th><td>${escapeHtml(j.asesmen)}</td></tr>
+          <tr><th>Kehadiran Siswa</th><td>Hadir: <strong>${j.hadir}</strong> | Tidak Hadir: <strong>${j.tidakHadir}</strong> dari ${j.totalSiswa} siswa (${escapeHtml(j.ketKehadiran || '-')})</td></tr>
+          <tr><th>Kendala / Catatan</th><td>${nl2br(escapeHtml(j.kendala || '-'))}</td></tr>
+          <tr><th>Refleksi & Tindak Lanjut</th><td>${nl2br(escapeHtml(j.refleksi || '-'))}</td></tr>
+        </table>
+      `;
+
+      document.getElementById("btnPrintSingleFromModal").onclick = () => {
+        closeModal("detailModal");
+        printSingleJournal(j.id);
+      };
+
+      openModal("detailModal");
+    }
+
+    // ========================================================================
+    // FORMAT CETAK RESMI A4 & UNDUH PDF (HITAM PUTIH HEMAT TINTA)
+    // ========================================================================
+    function buildKopSuratHTML() {
+      return `
+        <div class="kop-surat" style="display:flex; align-items:center; justify-content:space-between; border-bottom:3px double #000; padding-bottom:8px; margin-bottom:14px; text-align:center;">
+          <div class="kop-logo" style="width:66px; height:66px; flex-shrink:0;">
+            <!-- Emblem / Logo Monokrom Resmi Sulsel / Sekolah -->
+            <svg viewBox="0 0 80 80" width="64" height="64">
+              <polygon points="40,4 74,20 70,56 40,76 10,56 6,20" fill="none" stroke="#000" stroke-width="3"/>
+              <polygon points="40,10 68,24 64,53 40,70 16,53 12,24" fill="none" stroke="#000" stroke-width="1.2"/>
+              <path d="M34 22h12M36 22v10l-8 14a4 4 0 0 0 3.5 6h17a4 4 0 0 0 3.5-6l-8-14V22" fill="none" stroke="#000" stroke-width="2.2"/>
+              <text x="40" y="63" text-anchor="middle" font-size="8" font-weight="bold" font-family="serif" fill="#000">SMAN 10</text>
+            </svg>
+          </div>
+          <div class="kop-text" style="flex:1; padding:0 8px;">
+            <h4 style="font-size:11.5pt; font-weight:normal; margin:0;">PEMERINTAH PROVINSI SULAWESI SELATAN</h4>
+            <h3 style="font-size:12.5pt; font-weight:bold; margin:1px 0;">DINAS PENDIDIKAN</h3>
+            <h2 style="font-size:15pt; font-weight:bold; margin:2px 0; letter-spacing:0.6px;">SMA NEGERI 10 MAKASSAR</h2>
+            <p style="font-size:9pt; margin:1px 0;">${escapeHtml(appSettings.schoolAddress)}</p>
+          </div>
+          <div style="width:66px; flex-shrink:0;"></div>
+        </div>
+      `;
+    }
+
+    function buildSignatureBlockHTML(customDateStr) {
+      const today = new Date();
+      const printDate = customDateStr || `${today.getDate()} ${BULAN_INDO[today.getMonth()]} ${today.getFullYear()}`;
+      return `
+        <div class="ttd-container" style="display:flex; justify-content:space-between; margin-top:24px; font-size:10.5pt;">
+          <div class="ttd-box" style="width:45%;">
+            <div>Mengetahui,</div>
+            <div>Kepala SMA Negeri 10 Makassar</div>
+            <div class="ttd-space" style="height:62px;"></div>
+            <div class="ttd-name" style="font-weight:bold; text-decoration:underline;">${escapeHtml(appSettings.principalName)}</div>
+            <div>NIP. ${escapeHtml(appSettings.principalNip)}</div>
+          </div>
+          <div class="ttd-box" style="width:45%;">
+            <div>Makassar, ${escapeHtml(printDate)}</div>
+            <div>Guru Mata Pelajaran Kimia,</div>
+            <div class="ttd-space" style="height:62px;"></div>
+            <div class="ttd-name" style="font-weight:bold; text-decoration:underline;">${escapeHtml(appSettings.teacherName)}</div>
+            <div>NIP. ${escapeHtml(appSettings.teacherNip)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Cetak 1 Jurnal Harian Satuan Secara Detail (Format A4 Formal)
+    function printSingleJournal(id) {
+      const j = journals.find(item => item.id === id);
+      if (!j) return;
+
+      const dl = j.deepLearning || {};
+      const html = `
+        ${buildKopSuratHTML()}
+        <div class="doc-title" style="text-align:center; margin:10px 0 14px 0;">
+          <h2 style="font-size:13pt; font-weight:bold; text-decoration:underline; margin-bottom:2px;">JURNAL HARIAN MENGAJAR GURU</h2>
+          <p style="font-size:10.5pt;">Tahun Pelajaran ${escapeHtml(appSettings.academicYear)}</p>
+        </div>
+
+        <table class="print-meta-table" style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:10.5pt;">
+          <tr>
+            <td style="width:22%;">Nama Guru</td>
+            <td style="width:2%;">:</td>
+            <td style="width:34%;"><strong>${escapeHtml(j.guru)}</strong></td>
+            <td style="width:18%;">Hari / Tanggal</td>
+            <td style="width:2%;">:</td>
+            <td style="width:22%;">${escapeHtml(j.hari)}, ${formatIndoDate(j.tanggal)}</td>
+          </tr>
+          <tr>
+            <td>Mata Pelajaran</td>
+            <td>:</td>
+            <td><strong>${escapeHtml(j.mapel)}</strong></td>
+            <td>Kelas / Fase</td>
+            <td>:</td>
+            <td>${escapeHtml(j.kelas)}</td>
+          </tr>
+          <tr>
+            <td>Semester</td>
+            <td>:</td>
+            <td>${escapeHtml(j.semester)}</td>
+            <td>Jam / Alokasi</td>
+            <td>:</td>
+            <td>${escapeHtml(j.jam)} (${escapeHtml(j.alokasi)})</td>
+          </tr>
+        </table>
+
+        <table class="print-data-table" style="width:100%; border-collapse:collapse; font-size:10pt;">
+          <thead>
+            <tr>
+              <th style="width:28%; border:1px solid #000; padding:6px;">Komponen Pembelajaran</th>
+              <th style="width:72%; border:1px solid #000; padding:6px;">Uraian Pelaksanaan Pembelajaran</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Materi / Pokok Bahasan</strong></td>
+              <td style="border:1px solid #000; padding:6px;"><strong>${escapeHtml(j.materi)}</strong></td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Capaian Pembelajaran (CP)</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.cp))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Tujuan Pembelajaran (TP)</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.tp))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Model / Metode Pembelajaran</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${escapeHtml(j.model)}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Pendekatan Pembelajaran Mendalam (Deep Learning)</strong></td>
+              <td style="border:1px solid #000; padding:6px;">
+                <strong>Prinsip Pembelajaran:</strong><br/>
+                - Berkesadaran (Mindful): ${dl.mindful?.active ? escapeHtml(dl.mindful.note || 'Terlaksana') : '-'}<br/>
+                - Bermakna (Meaningful): ${dl.meaningful?.active ? escapeHtml(dl.meaningful.note || 'Terlaksana') : '-'}<br/>
+                - Menggembirakan (Joyful): ${dl.joyful?.active ? escapeHtml(dl.joyful.note || 'Terlaksana') : '-'}<br/>
+                <strong>Pengalaman Belajar:</strong><br/>
+                - Memahami: ${dl.memahami?.active ? escapeHtml(dl.memahami.note || 'Terlaksana') : '-'}<br/>
+                - Mengaplikasikan: ${dl.mengaplikasikan?.active ? escapeHtml(dl.mengaplikasikan.note || 'Terlaksana') : '-'}<br/>
+                - Merefleksikan: ${dl.merefleksikan?.active ? escapeHtml(dl.merefleksikan.note || 'Terlaksana') : '-'}
+              </td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Kegiatan Pendahuluan</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.pendahuluan))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Kegiatan Inti</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.inti))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Kegiatan Penutup</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.penutup))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Asesmen Pembelajaran</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${escapeHtml(j.asesmen)}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Kehadiran Peserta Didik</strong></td>
+              <td style="border:1px solid #000; padding:6px;">
+                Jumlah Siswa: ${j.totalSiswa} | Hadir: ${j.hadir} | Tidak Hadir: ${j.tidakHadir} (Keterangan: ${escapeHtml(j.ketKehadiran || '-')})
+              </td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Kendala / Catatan</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.kendala || '-'))}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:6px;"><strong>Refleksi & Tindak Lanjut Guru</strong></td>
+              <td style="border:1px solid #000; padding:6px;">${nl2br(escapeHtml(j.refleksi || '-'))}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        ${buildSignatureBlockHTML(formatIndoDate(j.tanggal))}
+      `;
+
+      document.getElementById("print-area").innerHTML = html;
+      setTimeout(() => window.print(), 150);
+    }
+
+    // Bangun Dokumen Rekap / Daftar Jurnal A4
+    function buildRecapDocumentHTML(listToPrint, subtitleSem) {
+      const rows = listToPrint.length > 0
+        ? listToPrint.map((j, idx) => `
+            <tr>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${idx + 1}</td>
+              <td style="border:1px solid #000; padding:5px;">${escapeHtml(j.hari)},<br/>${formatIndoDate(j.tanggal)}</td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">${escapeHtml(j.kelas)}<br/>(${escapeHtml(j.jam)})</td>
+              <td style="border:1px solid #000; padding:5px;">
+                <strong>${escapeHtml(j.materi)}</strong><br/>
+                <span style="font-size:9pt;">TP: ${escapeHtml(j.tp)}</span>
+              </td>
+              <td style="border:1px solid #000; padding:5px; font-size:9pt;">
+                Model: ${escapeHtml(j.model)}<br/>
+                Pendekatan: ${escapeHtml(j.pendekatanUmum || 'Pembelajaran Mendalam')}
+              </td>
+              <td style="border:1px solid #000; padding:5px; text-align:center;">
+                H: ${j.hadir}<br/>TH: ${j.tidakHadir}
+              </td>
+              <td style="border:1px solid #000; padding:5px; font-size:9pt;">${escapeHtml(j.refleksi || '-')}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="7" style="border:1px solid #000; padding:12px; text-align:center;">Belum ada data jurnal untuk dicetak.</td></tr>`;
+
+      return `
+        ${buildKopSuratHTML()}
+        <div class="doc-title" style="text-align:center; margin:10px 0 14px 0;">
+          <h2 style="font-size:13pt; font-weight:bold; text-decoration:underline; margin-bottom:2px;">JURNAL HARIAN MENGAJAR GURU</h2>
+          <p style="font-size:10.5pt;">Tahun Pelajaran ${escapeHtml(appSettings.academicYear)} ${subtitleSem ? `• Semester ${escapeHtml(subtitleSem)}` : ""}</p>
+        </div>
+
+        <table class="print-meta-table" style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:10.5pt;">
+          <tr>
+            <td style="width:20%;">Nama Sekolah</td>
+            <td style="width:2%;">:</td>
+            <td style="width:38%;"><strong>SMA NEGERI 10 MAKASSAR</strong></td>
+            <td style="width:18%;">Mata Pelajaran</td>
+            <td style="width:2%;">:</td>
+            <td style="width:20%;"><strong>Kimia</strong></td>
+          </tr>
+          <tr>
+            <td>Nama Guru</td>
+            <td>:</td>
+            <td><strong>${escapeHtml(appSettings.teacherName)}</strong></td>
+            <td>Kelas / Fase</td>
+            <td>:</td>
+            <td>X (Fase E)</td>
+          </tr>
+          <tr>
+            <td>NIP</td>
+            <td>:</td>
+            <td>${escapeHtml(appSettings.teacherNip)}</td>
+            <td>Jumlah Pertemuan</td>
+            <td>:</td>
+            <td>${listToPrint.length} Pertemuan</td>
+          </tr>
+        </table>
+
+        <table class="print-data-table" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+          <thead>
+            <tr>
+              <th style="width:4%; border:1px solid #000; padding:6px;">No</th>
+              <th style="width:14%; border:1px solid #000; padding:6px;">Hari / Tanggal</th>
+              <th style="width:12%; border:1px solid #000; padding:6px;">Kelas & JP</th>
+              <th style="width:26%; border:1px solid #000; padding:6px;">Materi & Tujuan Pembelajaran</th>
+              <th style="width:20%; border:1px solid #000; padding:6px;">Model & Pembelajaran Mendalam</th>
+              <th style="width:8%; border:1px solid #000; padding:6px;">Absensi</th>
+              <th style="width:16%; border:1px solid #000; padding:6px;">Refleksi / Tindak Lanjut</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+          </tbody>
+        </table>
+
+        ${buildSignatureBlockHTML()}
+      `;
+    }
+
+    function updatePrintPreview() {
+      const mode = document.getElementById("printModeSelect").value;
+      let list = journals;
+      let label = "";
+      if (mode === "ganjil") {
+        list = journals.filter(j => j.semester === "Ganjil");
+        label = "Ganjil";
+      } else if (mode === "genap") {
+        list = journals.filter(j => j.semester === "Genap");
+        label = "Genap";
+      }
+
+      const html = buildRecapDocumentHTML(list, label);
+      document.getElementById("printPreviewContainer").innerHTML = html;
+      document.getElementById("print-area").innerHTML = html;
+    }
+
+    function triggerBrowserPrint() {
+      updatePrintPreview();
+      setTimeout(() => window.print(), 150);
+    }
+
+    function printAllFilteredJournals() {
+      const filtered = getFilteredJournals();
+      const sem = document.getElementById("filterSemester").value;
+      document.getElementById("print-area").innerHTML = buildRecapDocumentHTML(filtered, sem);
+      setTimeout(() => window.print(), 150);
+    }
+
+    function printRecapReport() {
+      const sem = document.getElementById("recapSemesterFilter").value;
+      const list = sem ? journals.filter(j => j.semester === sem) : journals;
+      document.getElementById("print-area").innerHTML = buildRecapDocumentHTML(list, sem);
+      setTimeout(() => window.print(), 150);
+    }
+
+    // ========================================================================
+    // EKSPOR EXCEL (.XLS MURNI TANPA INTERNET)
+    // ========================================================================
+    function exportToExcel() {
+      const list = getFilteredJournals();
+      if (list.length === 0) {
+        showToast("Tidak ada data jurnal untuk diekspor ke Excel.", "warning");
+        return;
+      }
+
+      const rowsHtml = list.map((j, i) => {
+        const dl = j.deepLearning || {};
+        const dlSummary = [
+          dl.mindful?.active ? `Berkesadaran: ${dl.mindful.note}` : "",
+          dl.meaningful?.active ? `Bermakna: ${dl.meaningful.note}` : "",
+          dl.joyful?.active ? `Menggembirakan: ${dl.joyful.note}` : "",
+          dl.memahami?.active ? `Memahami: ${dl.memahami.note}` : "",
+          dl.mengaplikasikan?.active ? `Mengaplikasikan: ${dl.mengaplikasikan.note}` : "",
+          dl.merefleksikan?.active ? `Merefleksikan: ${dl.merefleksikan.note}` : ""
+        ].filter(Boolean).join(" | ");
+
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td>${escapeHtml(j.hari)}</td>
+            <td>${escapeHtml(j.tanggal)}</td>
+            <td>${escapeHtml(j.guru)}</td>
+            <td>${escapeHtml(j.mapel)}</td>
+            <td>${escapeHtml(j.kelas)}</td>
+            <td>${escapeHtml(j.semester)}</td>
+            <td>${escapeHtml(j.jam)}</td>
+            <td>${escapeHtml(j.alokasi)}</td>
+            <td>${escapeHtml(j.materi)}</td>
+            <td>${escapeHtml(j.cp)}</td>
+            <td>${escapeHtml(j.tp)}</td>
+            <td>${escapeHtml(j.model)}</td>
+            <td>${escapeHtml(dlSummary)}</td>
+            <td>${escapeHtml(j.pendahuluan)}</td>
+            <td>${escapeHtml(j.inti)}</td>
+            <td>${escapeHtml(j.penutup)}</td>
+            <td>${escapeHtml(j.asesmen)}</td>
+            <td>${j.totalSiswa}</td>
+            <td>${j.hadir}</td>
+            <td>${j.tidakHadir}</td>
+            <td>${escapeHtml(j.ketKehadiran)}</td>
+            <td>${escapeHtml(j.kendala)}</td>
+            <td>${escapeHtml(j.refleksi)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const excelTemplate = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head><meta charset="UTF-8"></head>
+        <body>
+          <h3>JURNAL HARIAN MENGAJAR GURU - SMA NEGERI 10 MAKASSAR</h3>
+          <p>Guru: ${escapeHtml(appSettings.teacherName)} | Mapel: Kimia | Kelas: X (Fase E) | Tahun Pelajaran: ${escapeHtml(appSettings.academicYear)}</p>
+          <table border="1">
+            <thead>
+              <tr style="background-color:#1e3a8a; color:#ffffff; font-weight:bold;">
+                <th>No</th>
+                <th>Hari</th>
+                <th>Tanggal</th>
+                <th>Nama Guru</th>
+                <th>Mata Pelajaran</th>
+                <th>Kelas</th>
+                <th>Semester</th>
+                <th>Jam Pelajaran</th>
+                <th>Alokasi Waktu</th>
+                <th>Materi / Pokok Bahasan</th>
+                <th>Capaian Pembelajaran (CP)</th>
+                <th>Tujuan Pembelajaran (TP)</th>
+                <th>Model / Metode</th>
+                <th>Pembelajaran Mendalam (Deep Learning)</th>
+                <th>Kegiatan Pendahuluan</th>
+                <th>Kegiatan Inti</th>
+                <th>Kegiatan Penutup</th>
+                <th>Asesmen</th>
+                <th>Total Siswa</th>
+                <th>Hadir</th>
+                <th>Tidak Hadir</th>
+                <th>Keterangan Absen</th>
+                <th>Kendala</th>
+                <th>Refleksi / Tindak Lanjut</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", excelTemplate], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Jurnal_Kimia_X_SMAN10MKS_${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File Excel (.xls) berhasil diunduh!");
+    }
+
+    // ========================================================================
+    // BACKUP & RESTORE JSON OFFLINE
+    // ========================================================================
+    function backupDataJSON() {
+      const payload = {
+        app: "Jurnal Harian Mengajar Guru - SMA Negeri 10 Makassar",
+        exportedAt: new Date().toISOString(),
+        settings: appSettings,
+        journals: journals
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Backup_Jurnal_Kimia_Khaeril_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File cadangan (backup .json) berhasil diunduh!");
+    }
+
+    function restoreDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.journals)) {
+            throw new Error("Format file JSON tidak valid.");
+          }
+
+          openConfirmDialog(
+            "Pulihkan Data Cadangan",
+            `Ditemukan ${parsed.journals.length} data jurnal dalam file backup. Data saat ini akan diganti dengan data dari file backup. Lanjutkan?`,
+            () => {
+              journals = parsed.journals;
+              if (parsed.settings) {
+                appSettings = { ...appSettings, ...parsed.settings };
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
+                syncSettingsToUI();
+              }
+              saveJournalsToStorage();
+              refreshAllViews();
+              showToast(`Berhasil memulihkan ${journals.length} data jurnal!`);
+            }
+          );
+        } catch (err) {
+          showToast("Gagal membaca file backup. Pastikan file .json benar.", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetSampleData() {
+      openConfirmDialog(
+        "Muat Ulang Contoh Data Kimia",
+        "Tindakan ini akan mengisi ulang data dengan 3 contoh jurnal Kimia Kelas X (Fase E). Lanjutkan?",
+        () => {
+          journals = getSampleJournals();
+          saveJournalsToStorage();
+          refreshAllViews();
+          showToast("Contoh jurnal Kimia Kelas X berhasil dimuat ulang!");
+        }
+      );
+    }
+
+    // ========================================================================
+    // HELPER UTILITAS (MODAL, TOAST, FORMAT TANGGAL, SANITASI)
+    // ========================================================================
+    function getDeepLearningBadges(dl) {
+      if (!dl) return `<span class="badge badge-slate">Standar</span>`;
+      const badges = [];
+      if (dl.mindful?.active) badges.push(`<span class="badge badge-green">Mindful</span>`);
+      if (dl.meaningful?.active) badges.push(`<span class="badge badge-blue">Meaningful</span>`);
+      if (dl.joyful?.active) badges.push(`<span class="badge badge-amber">Joyful</span>`);
+      return badges.length > 0 ? badges.join(" ") : `<span class="badge badge-slate">Deep Learning</span>`;
+    }
+
+    function formatIndoDate(isoStr) {
+      if (!isoStr) return "-";
+      const parts = isoStr.split("-");
+      if (parts.length !== 3) return isoStr;
+      const y = parts[0];
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      return `${d} ${BULAN_INDO[m] || parts[1]} ${y}`;
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function nl2br(str) {
+      return String(str).replace(/\n/g, "<br>");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openConfirmDialog(title, message, onYes) {
+      document.getElementById("confirmModalTitle").textContent = title;
+      document.getElementById("confirmModalMessage").textContent = message;
+      pendingConfirmCallback = onYes;
+
+      const yesBtn = document.getElementById("confirmModalYesBtn");
+      yesBtn.onclick = () => {
+        closeModal("confirmModal");
+        if (typeof pendingConfirmCallback === "function") {
+          pendingConfirmCallback();
+        }
+      };
+
+      openModal("confirmModal");
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(20px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
